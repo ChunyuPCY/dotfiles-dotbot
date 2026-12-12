@@ -17,6 +17,8 @@ confirm-close-surface = false
 cursor-style = "block"
 # 光标轨迹特效相关文件
 # custom-shader = "~/.config/ghostty/shaders/liquid-ghostty.glsl"
+# 社区 shader 合集(git submodule): ghostty/ghostty-shader-playground
+custom-shader = "~/.config/ghostty/ghostty-shader-playground/public/shaders/cursor_smear.glsl"
 
 # ===
 # === 主题

@@ -5,3 +5,6 @@
 [submodule "dotbot-age"]
 	path = dotbot-age
 	url = https://github.com/fcatuhe/dotbot-age.git
+[submodule "ghostty/ghostty-shader-playground"]
+	path = ghostty/ghostty-shader-playground
+	url = https://github.com/KroneCorylus/ghostty-shader-playground

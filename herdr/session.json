@@ -2,30 +2,42 @@
   "version": 3,
   "workspaces": [
     {
-      "id": "wH",
-      "custom_name": "cici-dev",
-      "identity_cwd": "/Users/pcy/Documents/work/code/cici/wenguagnlv/feiyi/fe-apply",
+      "id": "wM",
+      "custom_name": "cici",
+      "identity_cwd": "/Users/pcy/Documents/work/code/cici/tiyuju",
       "public_pane_numbers": {
-        "2": 10,
-        "4": 12,
-        "12": 17,
-        "3": 9,
-        "9": 14,
-        "5": 13,
-        "11": 16,
-        "10": 15,
-        "1": 6
+        "5": 12,
+        "1": 1,
+        "3": 11,
+        "7": 8,
+        "2": 2,
+        "6": 7,
+        "4": 10
       },
-      "next_public_pane_number": 18,
+      "next_public_pane_number": 13,
       "public_tab_numbers": [
-        3,
-        4,
-        5
+        1,
+        2,
+        3
       ],
-      "next_public_tab_number": 6,
+      "next_public_tab_number": 4,
       "tabs": [
         {
           "custom_name": "main",
+          "layout": {
+            "Pane": 1
+          },
+          "panes": {
+            "1": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/tiyuju"
+            }
+          },
+          "zoomed": false,
+          "focused": 1,
+          "root_pane": 1
+        },
+        {
+          "custom_name": "other",
           "layout": {
             "Split": {
               "direction": "Horizontal",
@@ -35,10 +47,10 @@
                   "direction": "Vertical",
                   "ratio": 0.5,
                   "first": {
-                    "Pane": 1
+                    "Pane": 2
                   },
                   "second": {
-                    "Pane": 9
+                    "Pane": 3
                   }
                 }
               },
@@ -47,41 +59,110 @@
                   "direction": "Vertical",
                   "ratio": 0.5,
                   "first": {
-                    "Pane": 2
+                    "Pane": 4
                   },
                   "second": {
-                    "Pane": 10
+                    "Pane": 5
                   }
                 }
               }
             }
           },
           "panes": {
-            "1": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/wenguagnlv/feiyi/fe-apply"
+            "4": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/tiyuju/sports-integrated-platform/sip/fe-sport-integration-admin"
             },
-            "9": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/wenguagnlv/feiyi/fe-admin"
+            "5": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/tiyuju/tiyuhuimin/be-sport-benefit"
             },
             "2": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/wenguagnlv/feiyi/fe-apply"
-            },
-            "10": {
               "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-website"
+            },
+            "3": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/tiyuju/tiyuhuimin/fe-sport-benefit-admin"
             }
           },
           "zoomed": false,
-          "focused": 1,
-          "root_pane": 1
+          "focused": 3,
+          "root_pane": 2
+        },
+        {
+          "custom_name": "last",
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.5,
+              "first": {
+                "Pane": 6
+              },
+              "second": {
+                "Pane": 7
+              }
+            }
+          },
+          "panes": {
+            "6": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-website"
+            },
+            "7": {
+              "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-xxzx-app"
+            }
+          },
+          "zoomed": false,
+          "focused": 6,
+          "root_pane": 6
+        }
+      ],
+      "active_tab": 0
+    },
+    {
+      "id": "wN",
+      "custom_name": "mine",
+      "identity_cwd": "/Users/pcy/.dotfiles/nvim",
+      "public_pane_numbers": {
+        "11": 7,
+        "8": 2,
+        "10": 8,
+        "9": 3
+      },
+      "next_public_pane_number": 10,
+      "public_tab_numbers": [
+        2,
+        3
+      ],
+      "next_public_tab_number": 4,
+      "tabs": [
+        {
+          "custom_name": null,
+          "layout": {
+            "Pane": 8
+          },
+          "panes": {
+            "8": {
+              "cwd": "/Users/pcy/.dotfiles/nvim"
+            }
+          },
+          "zoomed": false,
+          "focused": 8,
+          "root_pane": 8
         },
         {
           "custom_name": null,
           "layout": {
             "Split": {
               "direction": "Horizontal",
-              "ratio": 0.54591835,
+              "ratio": 0.5,
               "first": {
-                "Pane": 3
+                "Split": {
+                  "direction": "Vertical",
+                  "ratio": 0.5,
+                  "first": {
+                    "Pane": 9
+                  },
+                  "second": {
+                    "Pane": 10
+                  }
+                }
               },
               "second": {
                 "Pane": 11
@@ -90,112 +171,18 @@
           },
           "panes": {
             "11": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/renshe/frontend/fe-talent-policy-admin"
+              "cwd": "/Users/pcy/.m2/repository/commons-io"
             },
-            "3": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-website"
+            "9": {
+              "cwd": "/Users/pcy/Documents/code/learn/soybean/soybean-admin"
+            },
+            "10": {
+              "cwd": "/Users/pcy/Documents/jetbra"
             }
           },
           "zoomed": false,
-          "focused": 3,
-          "root_pane": 3
-        },
-        {
-          "custom_name": null,
-          "layout": {
-            "Split": {
-              "direction": "Horizontal",
-              "ratio": 0.5,
-              "first": {
-                "Split": {
-                  "direction": "Vertical",
-                  "ratio": 0.5,
-                  "first": {
-                    "Pane": 4
-                  },
-                  "second": {
-                    "Pane": 12
-                  }
-                }
-              },
-              "second": {
-                "Pane": 5
-              }
-            }
-          },
-          "panes": {
-            "12": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-xxzx-app"
-            },
-            "4": {
-              "cwd": "/Users/pcy/Documents/work/code/cici/sushangtong/fe-xxzx-app"
-            },
-            "5": {
-              "cwd": "/Users/pcy/Desktop/fe-xxzx-app"
-            }
-          },
-          "zoomed": false,
-          "focused": 5,
-          "root_pane": 4
-        }
-      ],
-      "active_tab": 0
-    },
-    {
-      "id": "wJ",
-      "custom_name": "personal",
-      "identity_cwd": "/Users/pcy/Documents/code/learn/rust/apps/dioxus-app",
-      "public_pane_numbers": {
-        "7": 4,
-        "6": 1,
-        "8": 5
-      },
-      "next_public_pane_number": 6,
-      "public_tab_numbers": [
-        1,
-        2
-      ],
-      "next_public_tab_number": 3,
-      "tabs": [
-        {
-          "custom_name": "dotfiles",
-          "layout": {
-            "Pane": 6
-          },
-          "panes": {
-            "6": {
-              "cwd": "/Users/pcy/Documents/code/learn/rust/apps/dioxus-app"
-            }
-          },
-          "zoomed": false,
-          "focused": 6,
-          "root_pane": 6
-        },
-        {
-          "custom_name": "rust",
-          "layout": {
-            "Split": {
-              "direction": "Horizontal",
-              "ratio": 0.5,
-              "first": {
-                "Pane": 7
-              },
-              "second": {
-                "Pane": 8
-              }
-            }
-          },
-          "panes": {
-            "8": {
-              "cwd": "/Users/pcy/Documents/code/learn/rust/gitee-axum-admin"
-            },
-            "7": {
-              "cwd": "/Users/pcy/Documents/code/learn/rust/axum_admin"
-            }
-          },
-          "zoomed": false,
-          "focused": 7,
-          "root_pane": 7
+          "focused": 10,
+          "root_pane": 9
         }
       ],
       "active_tab": 0

@@ -14,7 +14,13 @@ copy-on-select = true
 mouse-hide-while-typing = true
 # 确认关闭窗口时不显示确认提示
 confirm-close-surface = false
-cursor-style = "block"
+cursor-style = block
+# 光标闪烁
+cursor-style-blink = true
+# 关闭 shell integration 在提示符处自动把光标改成 bar（细线）的行为
+shell-integration-features = no-cursor
+# 将 Option 键视为 Alt 键
+macos-option-as-alt = true
 # 光标轨迹特效相关文件
 # custom-shader = "~/.config/ghostty/shaders/liquid-ghostty.glsl"
 # 社区 shader 合集(git submodule): ghostty/ghostty-shader-playground

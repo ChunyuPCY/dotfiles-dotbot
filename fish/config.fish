@@ -1,7 +1,3 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-end
-
 set -gx EDITOR nvim
 
 fish_add_path "$HOME/.local/bin"
@@ -16,8 +12,6 @@ fish_config theme choose "$THEME-$THEME_STYLE"
 # 配置 Homebrew 环境变量
 # 配置 Homebrew 核心镜像
 eval (/opt/homebrew/bin/brew shellenv | string collect)
-# git -C "$(brew --repo)" remote set-url origin https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git
-# set -x HOMEBREW_BOTTLE_DOMAIN https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles
 set -x HOMEBREW_NO_ENV_HINTS 1 # 可选：屏蔽提示信息
 
 # 定义一个名为 proxy 的函数
@@ -35,8 +29,6 @@ function proxy_off
     set -e all_proxy
 end
 
-proxy_on
-
 # Set up fzf key bindings
 fzf --fish | source
 
@@ -45,18 +37,11 @@ zoxide init fish | source
 
 # Starship 配置
 set -x STARSHIP_CONFIG "$XDG_CONFIG_HOME/starship/config.toml"
-set -x STARSHIP_THEME "$THEME"_"$THEME_STYLE"
-# Set up starship
+# Set up starship（palette 已静态写在 starship/config.toml，勿用 starship config 写回）
 starship init fish | source
-# 设置 Starship 主题配色
-starship config palette $STARSHIP_THEME
 
 # Set up bat
-for word in $THEME $THEME_STYLE
-    set -a bat_theme_parts (string upper (string sub -l 1 $word))(string sub -s 2 $word)
-end
-
-set -x BAT_THEME (echo "$THEME $THEME_STYLE" | python3 -c "import sys; print(sys.stdin.read().strip().title())")
+set -gx BAT_THEME "Catppuccin Mocha"
 
 # 加载私有配置（如果存在）
 if test -f "$XDG_CONFIG_HOME/fish/private/api-key.fish"
@@ -76,8 +61,8 @@ alias lvim "env NVIM_APPNAME=lazyvim nvim"
 # cici
 alias ciciconfig "git config user.name panchunyu;git config user.email panchunyu@chinacici.com"
 
-# vscode
-alias code 'open -a "Visual Studio Code"'
+# vscode CLI（app 内置 bin，随 app 更新）
+fish_add_path "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 # qoder
 # alias qoder 'open -a "Qoder"'
 # QODERCN_DISPATCHER_PATH v1
@@ -85,7 +70,7 @@ fish_add_path -p -m $HOME/.qoder-cn/entry
 # 上面的目录下有 qodercn 可执行文件
 # END QODERCN_DISPATCHER_PATH v1
 
-alias fup "source $XDG_CONFIG_HOME/fish/config.fish;echo fish updated!"
+alias fup 'exec fish'
 
 #
 # --------------------- Eza (better ls) ---------------------
@@ -124,36 +109,15 @@ set -gx LG_CONFIG_FILE "$XDG_CONFIG_HOME/lazygit/config.yml,$XDG_CONFIG_HOME/laz
 alias lgit lazygit
 # -----------------------------------------------------------
 
-set -U fish_greeting
-
-#
-# ----------------------------- Rsut ----------------------------
-#
-set -x RUSTUP_UPDATE_ROOT https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
-set -x RUSTUP_DIST_SERVER https://mirrors.tuna.tsinghua.edu.cn/rustup
-set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
-set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
-fish_add_path "$CARGO_HOME/bin"
-# export RUST_ANALYZER_SERVER_PATH="$CARGO_HOME/bin/rust-analyzer"
-# ---------------------------------------------------------------
-
 #
 # --------------------------- Postgres --------------------------
 #
-fish_add_path "/opt/homebrew/opt/postgresql@17/bin"
-set -gx LDFLAGS "-L/opt/homebrew/opt/postgresql@17/lib"
-set -gx CPPFLAGS "-I/opt/homebrew/opt/postgresql@17/include"
+fish_add_path "/opt/homebrew/opt/postgresql@19/bin"
+set -gx LDFLAGS "-L/opt/homebrew/opt/postgresql@19/lib"
+set -gx CPPFLAGS "-I/opt/homebrew/opt/postgresql@19/include"
 #
 # ---------------------------------------------------------------
 
-#
-# ------------------------- UV (python) -------------------------
-#
-eval "$(uv generate-shell-completion fish)"
-eval "$(uvx --generate-shell-completion fish)"
-fish_add_path "$HOME/.local/bin"
-#
-# ---------------------------------------------------------------
 #
 # java (jenv 多版本管理: jenv local 17 / 21 按项目切换)
 set -gx JENV_ROOT "$HOME/.jenv"
@@ -161,26 +125,12 @@ fish_add_path "$JENV_ROOT/bin"
 # --no-rehash: Homebrew 的 vendor_functions.d/jenv.fish 已经会在启动时 rehash，
 # 这里再 rehash 会和它抢锁（.jenv-shim），一旦上次被 Ctrl-C 打断就会留下锁文件，
 # 导致每次开终端都报 "cannot rehash"。shims 只在装新 JDK 后手动 `jenv rehash` 即可。
-jenv init - --no-rehash | source
-jenv global 21
-
-# 按 jenv 当前版本自动导出 JAVA_HOME（cd 时触发）。
+# JAVA_HOME 由 jenv export 插件自动导出（jenv enable-plugin export，已启用）。
 # 背景：Homebrew mvn 包装脚本在 JAVA_HOME 为空时默认用 openjdk 26（maven 的依赖），
 # 必须保证 JAVA_HOME 指向 jenv 选中的 JDK，否则 mvn/spring-boot 会跑到 26 上。
-function __jenv_export_java_home --on-variable PWD
-    set -l jenv_version (jenv version-name 2>/dev/null)
-    set -l jenv_home (jenv prefix "$jenv_version" 2>/dev/null)
-    if test -n "$jenv_home"
-        set -gx JAVA_HOME "$jenv_home"
-    else
-        set -e JAVA_HOME
-    end
-end
-__jenv_export_java_home
+jenv init - --no-rehash | source
 
 # pnpm
-set -gx PNPM_HOME "/Users/pcy/.local/share/pnpm"
-if not string match -q -- $PNPM_HOME $PATH
-  set -gx PATH "$PNPM_HOME" $PATH
-end
+set -gx PNPM_HOME "$XDG_DATA_HOME/pnpm"
+fish_add_path "$PNPM_HOME"
 # pnpm end

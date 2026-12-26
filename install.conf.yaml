@@ -30,6 +30,11 @@
     ~/.config/fish: ./fish
     ~/.config/fish/private/api-key.fish: private/fish/api-key.fish
 
+    # zsh (ZDOTDIR 方案：~/.zshenv 仅 stub，真实配置在 ~/.config/zsh)
+    ~/.config/zsh: ./zsh
+    ~/.zshenv: ./zsh/zshenv.stub
+    ~/.config/zsh/private/api-key.zsh: private/zsh/api-key.zsh
+
     # VS Code Linux
     ~/.config/Code/User:
       if: "[[ `uname` = Linux ]]"

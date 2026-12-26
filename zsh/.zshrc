@@ -14,6 +14,10 @@ zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 [[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 
+# fzf 键位（Ctrl-R/Ctrl-T/Alt-C）须在 fzf-tab 之前加载，
+# 否则 fzf --zsh 会把 Tab 绑成 fzf-completion，覆盖 fzf-tab-complete
+(( $+commands[fzf] )) && eval "$(fzf --zsh)"
+
 # zinit（复用现有安装，新机器自动 clone）
 ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
 if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
@@ -35,8 +39,17 @@ zinit light zsh-users/zsh-autosuggestions
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=245'
 zinit light zsh-users/zsh-syntax-highlighting
 
+# _complete_help（C-x h）等系统函数会在清理时 unfunction compadd，
+# 连带清掉 fzf-tab 的捕获钩子导致补全退化为原生菜单（上游已知问题）。
+# 每次 prompt 前检测并恢复钩子，仅在 fzf-tab 处于启用状态时生效。
+_ftb_restore_compadd_hook() {
+  if (( $+_ftb_orig_widget && $+functions[-ftb-compadd] && ! $+functions[compadd] )); then
+    functions[compadd]=$functions[-ftb-compadd]
+  fi
+}
+precmd_functions+=(_ftb_restore_compadd_hook)
+
 # 工具 init
-(( $+commands[fzf] )) && eval "$(fzf --zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 if (( $+commands[fnm] )); then

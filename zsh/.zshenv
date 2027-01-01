@@ -50,3 +50,6 @@ path=(
 
 # API keys（dotbot-age 渲染产物，存在则加载）
 [[ -f "$ZDOTDIR/private/api-key.zsh" ]] && source "$ZDOTDIR/private/api-key.zsh"
+
+# Vite+ bin (https://viteplus.dev)
+. "$XDG_CONFIG_HOME/vite-plus/env"

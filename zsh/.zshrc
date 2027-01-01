@@ -116,3 +116,6 @@ zkn() {
   [[ -n "$dir" ]] && args=("$dir")
   zk new "${args[@]}" --template="$template.md" --title="$title"
 }
+
+# Vite+ bin (https://viteplus.dev)
+. "$XDG_CONFIG_HOME/vite-plus/env"

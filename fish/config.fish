@@ -48,10 +48,6 @@ if test -f "$XDG_CONFIG_HOME/fish/private/api-key.fish"
     source "$XDG_CONFIG_HOME/fish/private/api-key.fish"
 end
 
-# fnm
-set -x FNM_NODE_DIST_MIRROR https://npmmirror.com/mirrors/node/
-fnm env --use-on-cd --version-file-strategy=recursive --corepack-enabled --resolve-engines --shell fish | source
-
 # nvim
 # 默认使用 ~/.config/nvim；旧配置仍可通过 `minimax` 打开
 alias vi nvim
